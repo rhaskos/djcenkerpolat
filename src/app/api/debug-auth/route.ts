@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 /** TEMPORARY diagnostics for the admin sign-in. Shows no secrets: cookie names only. */
 export async function GET() {
   const store = await cookies();
-  const names = store.getAll().map((c) => c.name);
+  const names = store.getAll().map((c: { name: string }) => c.name);
   const supabase = await createClient();
   const { data: userData, error: userError } = await supabase.auth.getUser();
   let profile: unknown = null;
