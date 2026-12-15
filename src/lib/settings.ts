@@ -51,8 +51,8 @@ export async function getUnpublishedKeys(): Promise<SettingsKey[]> {
     supabase.from('site_settings_draft').select('key, value'),
     supabase.from('site_settings').select('key, value'),
   ]);
-  const liveMap = new Map((live ?? []).map((r) => [r.key, JSON.stringify(r.value)]));
+  const liveMap = new Map((live ?? []).map((r: { key: string; value: unknown }) => [r.key, JSON.stringify(r.value)]));
   return (drafts ?? [])
-    .filter((d) => liveMap.get(d.key) !== JSON.stringify(d.value))
-    .map((d) => d.key as SettingsKey);
+    .filter((d: { key: string; value: unknown }) => liveMap.get(d.key) !== JSON.stringify(d.value))
+    .map((d: { key: string }) => d.key as SettingsKey);
 }

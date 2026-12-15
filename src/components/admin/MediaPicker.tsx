@@ -142,7 +142,7 @@ function LibraryDialog({ kind, onClose, onPick }: { kind: Kind; onClose: () => v
   useEffect(() => {
     ref.current?.showModal();
     createClient().from('media_assets').select('*').eq('kind', kind).order('created_at', { ascending: false }).limit(200)
-      .then(({ data }) => setItems((data as MediaAsset[]) ?? []));
+      .then(({ data }: { data: unknown }) => setItems((data as MediaAsset[]) ?? []));
   }, [kind]);
 
   const filtered = (items ?? []).filter((i) => !q || (i.title ?? '').toLowerCase().includes(q.toLowerCase()) || i.category.includes(q.toLowerCase()));

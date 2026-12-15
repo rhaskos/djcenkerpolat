@@ -40,7 +40,7 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
           </Card>
         </div>
         <BookingControls id={b.id} status={b.status} isManager={profile.role === 'manager'} email={b.email}
-          notes={(notes ?? []).map((n) => ({ id: n.id as string, body: n.body as string, created_at: n.created_at as string,
+          notes={(notes ?? []).map((n: Record<string, any>) => ({ id: n.id as string, body: n.body as string, created_at: n.created_at as string,
             author: ((n.profiles as { full_name?: string; email?: string } | null)?.full_name ?? (n.profiles as { email?: string } | null)?.email) ?? '—' }))} />
       </div>
     </>

@@ -18,7 +18,7 @@ export default async function ReleasesPage() {
     <>
       <PageTitle title="Yayın planlayıcı" description="Gelecek mix ve remix yayınlarını planlayın. Bir yayın hazır olduğunda “Müzik” bölümünde sitede yayınlanacak mixe bağlayın." />
       <ReleasePlanner releases={(releases ?? []) as Release[]} genres={(genres ?? []) as Genre[]}
-        mixes={(mixes ?? []).map((m) => ({ id: m.id as string, title: (m.title as { en?: string })?.en ?? '' }))} />
+        mixes={(mixes ?? []).map((m: Record<string, any>) => ({ id: m.id as string, title: (m.title as { en?: string })?.en ?? '' }))} />
     </>
   );
 }

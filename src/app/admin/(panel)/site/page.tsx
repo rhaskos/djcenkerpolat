@@ -20,7 +20,7 @@ export default async function SiteEditorPage() {
       <PageTitle title="Ana sayfa" description="Hero görseli/videosu, metinler, öne çıkan mix ve bölümlerin sırası. Değişiklikler önce taslak olarak kaydedilir, önizlenir ve sonra yayınlanır." />
       <HomepageEditor initial={homepage} artistName={brand.artist_name}
         unpublished={unpublished.includes('homepage')} canPublish={can(profile, 'publish')}
-        mixes={(mixes ?? []).map((m) => ({ id: m.id as string, title: (m.title as { en?: string })?.en ?? '', status: m.status as string }))} />
+        mixes={(mixes ?? []).map((m: Record<string, any>) => ({ id: m.id as string, title: (m.title as { en?: string })?.en ?? '', status: m.status as string }))} />
     </>
   );
 }

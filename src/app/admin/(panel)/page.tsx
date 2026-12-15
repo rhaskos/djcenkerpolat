@@ -132,7 +132,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <Card title="Son içerik güncellemeleri">
             {activity.length === 0 ? <p className="text-sm text-zinc-400">Henüz bir değişiklik yapılmadı.</p> : (
               <ul className="divide-y divide-zinc-800">
-                {activity.map((a) => (
+                {activity.map((a: Record<string, any>) => (
                   <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                     <span className="truncate">
                       <span className="text-zinc-400">{ENTITY_TR[a.entity] ?? a.entity}:</span>{' '}

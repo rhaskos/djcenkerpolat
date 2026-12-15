@@ -1,5 +1,5 @@
 import 'server-only';
-import { createServerClient } from '@supabase/ssr';
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { createClient as createPlainClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
@@ -12,7 +12,7 @@ export async function createClient() {
   return createServerClient(URL, ANON, {
     cookies: {
       getAll: () => cookieStore.getAll(),
-      setAll: (list) => {
+      setAll: (list: { name: string; value: string; options: CookieOptions }[]) => {
         try {
           list.forEach(({ name, value, options }) => cookieStore.set(name, value, options));
         } catch {

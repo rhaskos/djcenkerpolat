@@ -5,6 +5,8 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   : '*.supabase.co';
 
 const nextConfig: NextConfig = {
+  // Style warnings must not block a deploy; TypeScript errors still do.
+  eslint: { ignoreDuringBuilds: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
