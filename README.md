@@ -102,16 +102,7 @@ Supabase CLI kullanıyorsanız bunun yerine: `supabase link` ve `supabase db pus
 - **Authentication → URL Configuration:**
   - Site URL: `NEXT_PUBLIC_SITE_URL` ile aynı
   - Redirect URLs: `https://ALAN-ADINIZ/admin/auth/callback` ve yerelde `http://localhost:3000/admin/auth/callback`
-- **Authentication → Email Templates.** Davet ve şifre sıfırlama bağlantıları sunucuda doğrulandığı için iki şablonu güncelleyin:
-  - **Invite user:**
-    ```html
-    <h2>Cenk Erpolat yönetim paneline davet edildiniz</h2>
-    <p><a href="{{ .SiteURL }}/admin/auth/callback?token_hash={{ .TokenHash }}&type=invite">Daveti kabul et ve şifre belirle</a></p>
-    ```
-  - **Reset password:**
-    ```html
-    <p><a href="{{ .SiteURL }}/admin/auth/callback?token_hash={{ .TokenHash }}&type=recovery">Şifreyi sıfırla</a></p>
-    ```
+- **E-posta şablonları:** Değiştirmenize gerek yok. Site, Supabase'in varsayılan davet ve şifre sıfırlama e-postalarıyla çalışır.
 - Canlıda kendi alan adınızdan e-posta göndermek için **Project Settings → Auth → SMTP** ayarlayın (önerilir).
 
 ### 3.3 Depolama
